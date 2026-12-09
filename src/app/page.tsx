@@ -45,6 +45,8 @@ export default function Home() {
     {
       role: "Community Moderator & Account Manager",
       company: "Bitget Wallet",
+      logo: "/images/logo-bitget-wallet.png",
+      logoType: "icon" as const,
       period: "Feb 2025 — Present",
       desc: "Indonesia Moderator for one of the largest non-custodial Web3 wallets (60M+ users). Managing a 100K-member Telegram community and the regional X account — grown from 40K to 44K followers. Handling 10+ user issues weekly plus daily community questions, and 50+ KOL partnerships spanning airdrop, degen, and local communities — including connecting the NodeGo project with Bitget Wallet.",
       tags: ["Community", "Account Management", "KOL", "Web3"],
@@ -58,6 +60,8 @@ export default function Home() {
     {
       role: "Moderator Intern",
       company: "OSL Indonesia",
+      logo: "/images/logo-osl.png",
+      logoType: "icon" as const,
       period: "Mar 2026 — May 2026",
       desc: "Community moderator intern supporting the Indonesian crypto community. Handling 10+ user issues weekly plus daily community questions, while maintaining a safe, welcoming, and conducive community environment.",
       tags: ["Community", "Moderation", "Crypto", "Web3"],
@@ -67,6 +71,8 @@ export default function Home() {
     {
       role: "Business Development",
       company: "MEVX",
+      logo: "/images/logo-mevx.png",
+      logoType: "icon" as const,
       period: "Apr 2025 — Jul 2025",
       desc: "Multi-chain memecoin trading platform. Content creation, cross-platform promotion, and KOL collaboration to drive brand awareness in the Indonesian crypto scene. Hosted an AMA with 100+ attendees, followed by a measurable uplift in Indonesian trading volume.",
       tags: ["Business Development", "Memecoin", "KOL"],
@@ -76,6 +82,8 @@ export default function Home() {
     {
       role: "Business Development Intern",
       company: "Tevau",
+      logo: "/images/logo-tevau.png",
+      logoType: "wordmark" as const,
       period: "Nov 2025 — Jan 2026",
       desc: "Drove brand awareness through strategic social media campaigns. Brought in 10 KOLs across crypto, finance, and lifestyle verticals — closing 2 deals. Created educational content around crypto cards, USDT spending, and stock trading, with a top tweet hitting 70K impressions.",
       tags: ["Business Development", "KOL", "Social Media", "Content"],
@@ -396,18 +404,42 @@ export default function Home() {
 
                   {/* Card */}
                   <div className="group border border-border bg-bg-card p-6 transition-all hover:border-neon-green/20 hover:bg-bg-hover">
-                    <div className="mb-1 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                      <div>
-                        <span
-                          className={`font-mono text-xs font-bold uppercase tracking-wider ${
-                            exp.active ? "text-neon-green" : "text-text-muted"
+                    <div className="mb-1 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                      <div className="flex items-center gap-4">
+                        <div
+                          className={`flex shrink-0 items-center justify-center overflow-hidden rounded-md border bg-bg/90 ${
+                            exp.logoType === "wordmark"
+                              ? "h-11 px-3"
+                              : "h-11 w-11 p-1.5"
+                          } ${
+                            exp.active
+                              ? "border-neon-green/35 shadow-[0_0_14px_rgba(0,255,65,0.12)]"
+                              : "border-border group-hover:border-border-active"
                           }`}
                         >
-                          {exp.role}
-                        </span>
-                        <h3 className="mt-1 font-display text-xl font-bold tracking-tight">
-                          {exp.company}
-                        </h3>
+                          <img
+                            src={exp.logo}
+                            alt={`${exp.company} logo`}
+                            className={
+                              exp.logoType === "wordmark"
+                                ? "h-5 w-auto max-w-[96px] object-contain"
+                                : "h-full w-full rounded-[3px] object-contain"
+                            }
+                            loading="lazy"
+                          />
+                        </div>
+                        <div>
+                          <span
+                            className={`font-mono text-xs font-bold uppercase tracking-wider ${
+                              exp.active ? "text-neon-green" : "text-text-muted"
+                            }`}
+                          >
+                            {exp.role}
+                          </span>
+                          <h3 className="mt-0.5 font-display text-xl font-bold tracking-tight">
+                            {exp.company}
+                          </h3>
+                        </div>
                       </div>
                       <span className="font-mono text-xs text-text-muted">
                         {exp.period}
