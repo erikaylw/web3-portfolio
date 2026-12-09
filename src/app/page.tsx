@@ -43,7 +43,7 @@ export default function Home() {
 
   const experiences = [
     {
-      role: "Community Moderator (Ex: KOLs Affiliate)",
+      role: "Community Moderator & Account Manager",
       company: "Bitget Wallet",
       period: "Feb 2025 — Present",
       desc: "Indonesia Moderator for one of the largest non-custodial Web3 wallets (60M+ users). Managing a 100K-member Telegram community and the regional X account — grown from 40K to 44K followers. Handling 10+ user issues weekly plus daily community questions, and 50+ KOL partnerships spanning airdrop, degen, and local communities — including connecting the NodeGo project with Bitget Wallet.",
@@ -54,6 +54,15 @@ export default function Home() {
         { value: "50+", label: "KOL Partnerships" },
       ],
       active: true,
+    },
+    {
+      role: "Moderator Intern",
+      company: "OSL Indonesia",
+      period: "Mar 2026 — May 2026",
+      desc: "Community moderator intern supporting the Indonesian crypto community. Handling 10+ user issues weekly plus daily community questions, while maintaining a safe, welcoming, and conducive community environment.",
+      tags: ["Community", "Moderation", "Crypto", "Web3"],
+      stats: [{ value: "10+", label: "Weekly Issues Resolved" }],
+      active: false,
     },
     {
       role: "Business Development",
