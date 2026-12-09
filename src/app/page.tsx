@@ -89,6 +89,14 @@ export default function Home() {
       statLabel: "Creator",
       url: "https://www.tiktok.com/@justitia_sol",
     },
+    {
+      title: "Telegram — BAEL CALLS",
+      desc: "Indonesian Web3 degen & futures trading community (t.me/baelcalls). Serving as Admin — delivering token calls, market insights, community moderation, and project partnerships.",
+      tags: ["Telegram", "Token Calls", "Insights", "Partnerships"],
+      stat: "11.7K+",
+      statLabel: "Subscribers",
+      url: "https://t.me/baelcalls",
+    },
   ];
 
   const experiences = [
@@ -113,6 +121,26 @@ export default function Home() {
         { value: "44K", label: "X Followers" },
         { value: "50+", label: "KOL Partnerships" },
       ],
+      active: true,
+    },
+    {
+      id: "exp-bael-calls",
+      role: "Community Admin & Partnerships",
+      company: "BAEL CALLS",
+      logo: "/images/logo-bael-calls.jpg",
+      logoType: "icon" as const,
+      accent: "#ff00ff",
+      period: "Present",
+      url: "https://t.me/baelcalls",
+      summary:
+        "Admin for an Indonesian Web3 degen hunter & futures trading Telegram community (11.7K+ subscribers).",
+      highlights: [
+        "Sharing curated token calls and actionable market insights for active Indonesian crypto traders.",
+        "Managing daily community engagement, discussions, and member operations on Telegram.",
+        "Handling project collaborations and strategic partnerships with Web3 teams and protocols.",
+      ],
+      tags: ["Community", "Token Calls", "Insights", "Partnerships"],
+      stats: [{ value: "11.7K+", label: "TG Subscribers" }],
       active: true,
     },
     {
@@ -412,7 +440,7 @@ export default function Home() {
                 click any logo to jump to role ↓
               </span>
             </div>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
               {experiences.map((exp) => (
                 <a
                   key={exp.id}
@@ -606,8 +634,18 @@ export default function Home() {
                           >
                             {exp.role}
                           </span>
-                          <h3 className="mt-0.5 font-display text-xl font-bold tracking-tight">
-                            {exp.company}
+                          <h3 className="mt-0.5 flex items-center gap-2 font-display text-xl font-bold tracking-tight">
+                            <span>{exp.company}</span>
+                            {"url" in exp && exp.url && (
+                              <a
+                                href={exp.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="font-mono text-xs font-normal text-neon-cyan transition-opacity hover:opacity-80"
+                              >
+                                t.me/baelcalls ↗
+                              </a>
+                            )}
                           </h3>
                         </div>
                       </div>
@@ -699,7 +737,7 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid gap-6 md:grid-cols-3">
               {projects.map((project, i) => (
                 <a
                   key={project.title}
